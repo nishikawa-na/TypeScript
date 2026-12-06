@@ -208,7 +208,7 @@ const aaa: obj = {
 }
 
 console.log(aaa.tomato);
-  
+
 
 
     
