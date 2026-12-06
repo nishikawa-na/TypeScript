@@ -209,6 +209,9 @@ const aaa: obj = {
 
 console.log(aaa.tomato);
 
+3 readonly・・・特定のプロパティの値を変更させない
+4 typeof ・・・型推論の部分をtypeofでコピーして使うなど
+５
 
 
     
