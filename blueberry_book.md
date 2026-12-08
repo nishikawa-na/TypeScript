@@ -212,21 +212,35 @@ console.log(aaa.tomato);
 3 readonly・・・特定のプロパティの値を変更させない
 4 typeof ・・・型推論の部分をtypeofでコピーして使うなど
 
+ーーー
 部分型とは、
   type obj = {
     test : number,
     tomato : string,
 }
 
-const objss: obj = {
+type objss = {
     test : number,
     tomato : string,
     teaaa: number,
 }
+
+const a :objss = {
+   test: 1,
+   tomato: "s",
+   teaa: 1,
+}
+const b :obj = a →OK
 
 // type objは、testとtomatoプロパティ以外は制限をしない。
 // objssはobjの上位互換。 つまりobjss型の値は、objの型の値と言える。
 // このような上位互換の型をシステムを部分型という。
 →言い方を変えると、objssはobjの部分型と言える。
 
-    
+続けて下記のコードを書くと、コンパイルエラーとなる。
+const b: obj = {
+   test: 2,
+   tomato: "aa",
+   aaa: "aaa",
+}
+なぜかというと部分型でいうと、
